@@ -1,9 +1,9 @@
 import { useRef, useState } from 'react';
-import type { NativeScrollEvent, NativeSyntheticEvent, ScrollView } from 'react-native';
+import type { NativeScrollEvent, NativeSyntheticEvent, ScrollViewInstance } from 'react-native';
 
 /** Follow the conversation only while the reader is near its end. */
 export function useConversationScroll(latest?: string) {
-  const scroll = useRef<ScrollView>(null);
+  const scroll = useRef<ScrollViewInstance>(null);
   const following = useRef(true);
   const seen = useRef(latest);
   const [showLatest, setShowLatest] = useState(false);

@@ -52,7 +52,7 @@ describe('QueueCard', () => {
       StyleSheet.flatten(
         (screen.getByTestId(testID).children[0] as { props: { style?: unknown } }).props
           .style as ViewStyle
-      );
+      )!;
     expect(inner('q-approve').backgroundColor).toBe(colors.live);
     expect(inner('q-reject').backgroundColor).toBe(colors.dangerSoft);
     // the label is on Approve only — Reject is icon-only, at 56px
@@ -110,13 +110,13 @@ describe('QueueCard', () => {
 
   it('selected: fills the check circle and rings the card in ink-900', async () => {
     await wrap(<QueueCard testID="q" text="x" selectable selected />);
-    const check = StyleSheet.flatten(screen.getByTestId('q-check').props.style as ViewStyle);
+    const check = StyleSheet.flatten(screen.getByTestId('q-check').props.style as ViewStyle)!;
     expect(check.backgroundColor).toBe(ink[900]);
     expect(check.borderColor).toBe(ink[900]);
     const card = StyleSheet.flatten(
       (screen.getByTestId('q').children[0] as { props: { style?: unknown } }).props
         .style as ViewStyle
-    );
+    )!;
     expect(card.borderWidth).toBe(2);
     expect(card.borderColor).toBe(ink[900]);
     // padding compensated so nothing shifts when it becomes selected

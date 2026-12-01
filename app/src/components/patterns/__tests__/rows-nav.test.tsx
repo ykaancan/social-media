@@ -128,7 +128,7 @@ describe('Group', () => {
     const cardOf = (id: string) =>
       StyleSheet.flatten(
         (screen.getByTestId(id).children[0] as { props: { style?: unknown } }).props.style as ViewStyle
-      );
+      )!;
     expect(cardOf('default').borderRadius).toBe(14);
     expect(cardOf('md').borderRadius).toBe(10);
   });

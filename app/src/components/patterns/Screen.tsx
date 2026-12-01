@@ -6,6 +6,7 @@ import {
   ScrollView,
   StyleSheet,
   View,
+  type ScrollViewInstance,
   type ScrollViewProps,
   type StyleProp,
   type ViewStyle,
@@ -17,7 +18,7 @@ export const BottomInsetContext = createContext<(height: number) => void>(() => 
 export interface ScreenProps {
   onScroll?: ScrollViewProps['onScroll'];
   onViewportChange?: ScrollViewProps['onLayout'];
-  scrollRef?: React.Ref<ScrollView>;
+  scrollRef?: React.Ref<ScrollViewInstance>;
   onContentSizeChange?: (width:number,height:number)=>void;
   children: React.ReactNode;
   /**

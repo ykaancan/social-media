@@ -5,10 +5,9 @@ import {
   TextInput,
   View,
   type KeyboardTypeOptions,
-  type NativeSyntheticEvent,
   type ReturnKeyTypeOptions,
   type StyleProp,
-  type TextInputSubmitEditingEventData,
+  type TextInputSubmitEditingEvent,
   type TextStyle,
   type ViewStyle,
 } from 'react-native';
@@ -34,7 +33,7 @@ export interface InputProps {
   style?: StyleProp<ViewStyle>;
   /** Applied to the control itself (JoinSheet passes display type + tracking). */
   inputStyle?: StyleProp<TextStyle>;
-  onSubmitEditing?: (e: NativeSyntheticEvent<TextInputSubmitEditingEventData>) => void;
+  onSubmitEditing?: (e: TextInputSubmitEditingEvent) => void;
   returnKeyType?: ReturnKeyTypeOptions;
   testID?: string;
 }

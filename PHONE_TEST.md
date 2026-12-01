@@ -19,6 +19,15 @@ This is a test setup, not a deployment. Real hosting is `backend/DEPLOY.md`.
 - `192.168.1.2` is this PC's address on the network (checked 2026-11-21 with
   `ipconfig`). If the router gives the PC another address, replace it everywhere
   below.
+- On 2026-12-01 the PC's address had changed to `192.168.1.3`. Check it with
+  `ipconfig` before every test and use the current one, also in `app/.env.local`.
+- If another program on the PC also listens on port 5432 (an SSH or cloud
+  tunnel to another database, for example), the backend reaches that one through
+  `localhost`. Add `BRAND_DB_HOST=<the PC's address>` to the backend command so
+  it goes to the Docker database.
+- The project is on Expo SDK 58. Expo Go from the stores only opens the newest
+  SDK, so when Expo Go refuses to open the project, the project needs the next
+  SDK upgrade.
 - Mail is off. Each confirmation and password-reset link is written to the
   backend's output; open the link in any browser to confirm that account.
 

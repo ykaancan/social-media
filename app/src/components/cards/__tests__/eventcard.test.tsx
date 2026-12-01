@@ -108,7 +108,7 @@ describe('EventCard — status skins', () => {
     StyleSheet.flatten(
       (screen.getByTestId(testID).children[0] as { props: { style?: unknown } }).props
         .style as ViewStyle
-    );
+    )!;
 
   it('live fills with the cover colour and drops the ring', async () => {
     await wrap(<EventCard testID="ev" name="X" status="live" cover="lime" day="1" month={1} />);
