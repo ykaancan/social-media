@@ -1,4 +1,10 @@
 /* eslint-disable @typescript-eslint/no-require-imports */
+// react-native-worklets' own jest mock (the Worklets testing guide's
+// recommended setup). Without it the jest resolver loads the web build of
+// worklets, whose getUIRuntimeHolder() throws; gesture-handler 3 calls that
+// function on import (installUIRuntimeBindings), which fails the suite.
+jest.mock('react-native-worklets', () => require('react-native-worklets/src/mock'));
+
 // Reanimated's jest helpers: install the mocked animation clock so
 // withTiming/withRepeat resolve synchronously in tests.
 try {

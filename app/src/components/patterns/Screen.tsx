@@ -1,11 +1,11 @@
 import React, { createContext, useContext, useState } from 'react';
 import {
   KeyboardAvoidingView,
-  Platform,
   RefreshControl,
   ScrollView,
   StyleSheet,
   View,
+  type ScrollViewInstance,
   type ScrollViewProps,
   type StyleProp,
   type ViewStyle,
@@ -17,7 +17,7 @@ export const BottomInsetContext = createContext<(height: number) => void>(() => 
 export interface ScreenProps {
   onScroll?: ScrollViewProps['onScroll'];
   onViewportChange?: ScrollViewProps['onLayout'];
-  scrollRef?: React.Ref<ScrollView>;
+  scrollRef?: React.Ref<ScrollViewInstance>;
   onContentSizeChange?: (width:number,height:number)=>void;
   children: React.ReactNode;
   /**
@@ -31,7 +31,11 @@ export interface ScreenProps {
   bottom?: React.ReactNode;
   /** Merged onto the body, for the rare screen that needs different insets. */
   contentStyle?: StyleProp<ViewStyle>;
-  /** Lift the body above the keyboard. iOS only — Android's adjustResize already does it. */
+  /**
+   * Lift the body above the keyboard, on both platforms. Android apps are
+   * edge-to-edge, so the window no longer resizes for the keyboard by itself
+   * (Expo keyboard-handling guide): a view without a behavior stays under it.
+   */
   keyboard?: boolean;
   /** Pull-to-refresh on the scrolling body. Only drawn when `onRefresh` is given. */
   onRefresh?: () => void;
@@ -102,7 +106,7 @@ export function Screen({
       edges={['top']}
       style={[styles.root, { backgroundColor: colors.bg }, style]}
     >
-      {keyboard && Platform.OS === 'ios' ? (
+      {keyboard ? (
         <KeyboardAvoidingView behavior="padding" style={styles.fill}>
           {inner}
         </KeyboardAvoidingView>

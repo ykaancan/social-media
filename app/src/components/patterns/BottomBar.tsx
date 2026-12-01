@@ -3,6 +3,7 @@ import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import { BottomInsetContext } from './Screen';
 import { useTheme } from '../../theme';
+import { useKeyboardOpen } from '../../utils/useKeyboardOpen';
 
 export interface BottomBarProps {
   children: React.ReactNode;
@@ -38,6 +39,7 @@ export function BottomBar({ children, row = false, style, testID }: BottomBarPro
   // useSafeAreaInsets() throws without a provider, and the gallery mounts this
   // bare — read the context and fall back, exactly like TabBar and Sheet do.
   const insets = useContext(SafeAreaInsetsContext) ?? NO_INSETS;
+  const keyboardOpen = useKeyboardOpen();
 
   return (
     <View
@@ -45,7 +47,9 @@ export function BottomBar({ children, row = false, style, testID }: BottomBarPro
       onLayout={event => reportHeight(event.nativeEvent.layout.height)}
       style={[
         styles.root,
-        { paddingBottom: Math.max(insets.bottom, 34) },
+        // An open keyboard covers the navigation area, so the bar only keeps
+        // its side padding below the action instead of the inset.
+        { paddingBottom: keyboardOpen ? 16 : Math.max(insets.bottom, 34) },
         row ? styles.row : styles.column,
         style,
       ]}

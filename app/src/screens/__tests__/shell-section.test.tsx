@@ -3,6 +3,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react-native';
 import React from 'react';
 import { AppState } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ApiError, ApiProvider, type ApiClient, type SectionDetail } from '../../api';
 import { MockApi } from '../../api/mock';
@@ -44,20 +45,24 @@ async function mount(api: ApiClient) {
   // tick later and dispatches, which React otherwise warns about.
   await act(async () => {
     render(
-      <SafeAreaProvider initialMetrics={METRICS}>
-        <ThemeProvider>
-          <EventColorProvider>
-            <ApiProvider api={api}>
-              <SessionProvider>
-                <ToastHost>
-                  <Driver into={session} />
-                  <RootNavigator />
-                </ToastHost>
-              </SessionProvider>
-            </ApiProvider>
-          </EventColorProvider>
-        </ThemeProvider>
-      </SafeAreaProvider>,
+      // gesture-handler 3 requires every GestureDetector (the queue's Swipe)
+      // to sit under GestureHandlerRootView, as App.tsx does in the real app.
+      <GestureHandlerRootView>
+        <SafeAreaProvider initialMetrics={METRICS}>
+          <ThemeProvider>
+            <EventColorProvider>
+              <ApiProvider api={api}>
+                <SessionProvider>
+                  <ToastHost>
+                    <Driver into={session} />
+                    <RootNavigator />
+                  </ToastHost>
+                </SessionProvider>
+              </ApiProvider>
+            </EventColorProvider>
+          </ThemeProvider>
+        </SafeAreaProvider>
+      </GestureHandlerRootView>,
     );
   });
 

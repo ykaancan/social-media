@@ -2,7 +2,6 @@ import React, { useCallback, useContext, useEffect, useState } from 'react';
 import {
   KeyboardAvoidingView,
   Modal,
-  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -16,6 +15,7 @@ import Animated, { runOnJS, useAnimatedStyle, useSharedValue, withTiming } from 
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import { useTranslation } from '../../i18n';
 import { ink, useMotion, useTheme } from '../../theme';
+import { useKeyboardOpen } from '../../utils/useKeyboardOpen';
 import { IconButton } from './IconButton';
 import { Text } from './Text';
 
@@ -91,6 +91,8 @@ export function Sheet({ open = true, title, onClose, children, footer, style, la
     transform: [{ translateY: panelHeight.value * (1 - progress.value) }],
   }));
 
+  const keyboardOpen = useKeyboardOpen();
+
   if (!mounted) return null;
 
   return (
@@ -114,7 +116,9 @@ export function Sheet({ open = true, title, onClose, children, footer, style, la
         </Animated.View>
 
         <KeyboardAvoidingView
-          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+          // Both platforms: Android is edge-to-edge and no longer resizes the
+          // window for the keyboard, so without a behavior the sheet stays under it.
+          behavior="padding"
           style={styles.kav}
         >
           <Animated.View
@@ -127,7 +131,9 @@ export function Sheet({ open = true, title, onClose, children, footer, style, la
                 backgroundColor: colors.surface,
                 boxShadow: shadows.sheet,
                 paddingHorizontal: space.screenX,
-                paddingBottom: space.screenX + 8 + insets.bottom,
+                // The navigation-area inset is only needed while that area is
+                // visible; an open keyboard covers it.
+                paddingBottom: space.screenX + 8 + (keyboardOpen ? 0 : insets.bottom),
                 maxHeight: windowHeight * 0.92,
               },
               panelStyle,

@@ -129,7 +129,7 @@ describe('PostCard', () => {
     await wrap(<PostCard testID="outlined" text="x" eventOutline />);
     const style = StyleSheet.flatten(
       screen.getByTestId('outlined').props.style as ViewStyle
-    );
+    )!;
     // covers.magenta.cover, with the padding compensated 16 -> 15
     expect(style.borderColor).toBe('#ea5da9');
     expect(style.borderWidth).toBe(2);
